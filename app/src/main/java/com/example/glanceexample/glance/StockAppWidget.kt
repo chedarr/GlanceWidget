@@ -31,9 +31,11 @@ import java.util.Locale
 import androidx.glance.Image
 import androidx.glance.ImageProvider
 import androidx.glance.LocalSize
+import androidx.glance.action.clickable
 import androidx.glance.appwidget.cornerRadius
 import androidx.glance.layout.Alignment
 import com.example.glanceexample.R
+
 class StockAppWidget: GlanceAppWidget() {
 
     private var job: Job? = null
@@ -111,6 +113,7 @@ class StockAppWidget: GlanceAppWidget() {
     private fun Small(stateCount: Float) {
         Column(
             modifier = GlanceModifier
+                .clickable { refreshPrice() }
                 .fillMaxSize()
                 .background(GlanceTheme.colors.background)
                 .padding(8.dp)
@@ -124,6 +127,7 @@ class StockAppWidget: GlanceAppWidget() {
         Column(
             horizontalAlignment = Alignment.Horizontal.CenterHorizontally,
             modifier = GlanceModifier
+                .clickable { refreshPrice() }
                 .fillMaxSize()
                 .cornerRadius(15.dp)
                 .background(GlanceTheme.colors.background)
@@ -142,5 +146,9 @@ class StockAppWidget: GlanceAppWidget() {
                     .padding(20.dp)
             )
         }
+    }
+
+    private fun refreshPrice() {
+        PriceDataRepo.update()
     }
 }
